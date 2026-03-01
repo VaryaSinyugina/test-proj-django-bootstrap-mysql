@@ -1,0 +1,100 @@
+{% extends 'slider/base.html' %}
+{% load static %}
+
+{% block title %}NASA{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 px-3">
+    <div class="container-lg">
+        <button class="navbar-toggler me-3" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <a class="navbar-brand me-auto" href="#">
+            <img src="{% static 'slider/img/nasa-logo.png' %}" width="68.67">
+        </a>
+
+        <div class="collapse navbar-collapse" id="nav">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link text-uppercase text-white" href="#">Преимущества</a></li>
+                <li class="nav-item"><a class="nav-link text-uppercase text-white" href="#">Фотографии</a></li>
+            </ul>
+
+        </div>
+
+        <a href="#" class="btn btn-danger px-4 text-uppercase fw-bold">Вход</a>
+    </div>
+</nav>
+
+<section class="py-5 px-3">
+    <div class="container-lg">
+        <div class="text-center mt-4 mb-5">
+            <h1 class="display-4 fw-bold text-white ">Космическое агентство</h1>
+            <p class="col-lg-7 mx-auto w-75" style="font-size: 18px; color: #C3CDDD;">
+                Национальное управление по аэронавтике и исследованию космического пространства —
+                ведомство, относящееся к федеральному правительству США и подчиняющееся непосредственно президенту
+                США.
+            </p>
+        </div>
+
+        <div class="row align-items-center my-5 g-5">
+
+            <div class="col-lg-6 d-flex justify-content-center order-2 order-lg-1">
+                <img src="{% static 'slider/img/planet.png' %}" class="img-fluid rounded w-100" width="555">
+            </div>
+
+            <div class="col-lg-6 order-1 order-lg-2">
+
+                <div class="row text-center g-4">
+
+                    <div class="col-6 px-4 py-3">
+                        <img src="{% static 'slider/img/shuttle.svg' %}" width="64">
+                        <p class="mt-5 text-white ">Спейс шаттлы — пилотируемые корабли</p>
+                    </div>
+
+                    <div class="col-6 px-4 py-3">
+                        <img src="{% static 'slider/img/telescope.svg' %}" width="64">
+                        <p class="mt-5 text-white">Лучшее телескопическое оборудование</p>
+                    </div>
+
+                    <div class="col-6 px-4 py-3">
+                        <img src="{% static 'slider/img/moon-stars.svg' %}" width="64">
+                        <p class="mt-5 text-white">Исследовательские станции на Луне — шаг к новым открытиям!</p>
+                    </div>
+
+                    <div class="col-6 px-4 py-3">
+                        <img src="{% static 'slider/img/medal.svg' %}" width="64">
+                        <p class="mt-5 text-white">Золотая медаль по научным исследованиям</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="w-100 py-5 bg-dark">   
+    <div class="pt-5 pb-3 d-flex justify-content-center">
+        <h2 class="fw-bold text-white" style="font-size: 42px;">Фотографии</h2> 
+    </div>
+
+    <div class="container-lg mt-5 h-25 w-100 px-4">
+
+        <div class="slider-for mx-5">
+            {% for slide in slides %}
+            <div class="container-lg mx-auto ratio ratio-16x9" >
+                <img src="{{ slide.image.url }}" class="img-fluid slide-image mx-auto w-100 h-100" style="object-fit: cover;"/>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="slider-nav mt-3 mx-5" >
+            {% for slide in slides %}
+            <div class="container-lg ratio ratio-1x1 mx-2"  >
+                <img src="{{ slide.image.url }}" class="slide-image w-100 h-100" style="object-fit: cover;"/>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

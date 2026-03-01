@@ -1,0 +1,61 @@
+:root{
+    --bs-body-font-family:'Montserrat', sans-serif !important; 
+}
+
+body{
+    background:#0b0f17;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.bg-gradient-dark{
+    background: linear-gradient(#111722,#1a2332);
+}
+
+.thumb{
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border-radius:10px;
+    opacity:.6;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.thumb:hover{
+    opacity:1;
+}
+
+.thumb.active{
+    opacity:1;
+    border:2px solid white;
+}
+
+.navbar{
+    background:#0D0F12;
+}
+
+.btn-danger{
+    background:#ff3b30;
+    border:none;
+}
+
+.arrow{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#ff3b30;
+    border:none;
+    color:white;
+    font-size:20px;
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:10;
+}
+
+.prev{ 
+    left:-60px; 
+}
+.next{ 
+    right:-60px; 
+}
